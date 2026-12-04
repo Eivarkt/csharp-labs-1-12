@@ -26,4 +26,27 @@
 | 11 | ASP.NET Core REST API | [Звіт_ЛР11_Терещенко.docx](reports/Звіт_ЛР11_Терещенко.docx) |
 | 12 | Entity Framework Core та SQLite | [Звіт_ЛР12_Терещенко.docx](reports/Звіт_ЛР12_Терещенко.docx) |
 
-Код до цих робіт – у репозиторії [modern-programming-labs](https://github.com/Eivarkt/modern-programming-labs) (теги `lab-01` … `lab-12`).
+## Код
+
+Код лабораторних робіт лежить у корені репозиторію (стан після ЛР №12); історія комітів показує кожну роботу окремо – `Lab 01` … `Lab 12`.
+
+```
+ModernProgramming.slnx
+src/University.Domain/   предметна модель, сервіси, правила
+src/University.App/      консольний застосунок (демонстрації ЛР №1–10)
+src/University.Api/      ASP.NET Core Minimal API + EF Core / SQLite (ЛР №11–12)
+tests/University.Tests/  модульні тести xUnit
+```
+
+Запуск (потрібен .NET SDK 10):
+
+```
+dotnet build
+dotnet run --project src/University.App
+dotnet test
+cd src/University.Api
+dotnet ef database update
+dotnet run
+```
+
+Початковий репозиторій з Pull Request до кожної роботи: [modern-programming-labs](https://github.com/Eivarkt/modern-programming-labs) (теги `lab-01` … `lab-12`).
